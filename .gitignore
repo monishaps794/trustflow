@@ -6,3 +6,14 @@
 backend/.env
 backend/.env.*
 !backend/.env.example
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python virtual environment
+venv/
+**/venv/
+
+# Build files
+dist/
+**/dist/
