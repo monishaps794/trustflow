@@ -267,6 +267,7 @@ const getUserTransactions = async (req, res) => {
 const createUserTransaction = async (req, res) => {
   const { recipientName, recipientBankName, recipientAccount, amount, purpose } = req.body;
   const user = await User.findById(req.user.id);
+  if (!user) return res.status(404).json({ message: 'User not found.' });
 
   if (!recipientName || !recipientBankName || !recipientAccount || !amount || !purpose) {
     return res.status(400).json({ message: 'Recipient name, bank name, account, amount, and purpose are required.' });

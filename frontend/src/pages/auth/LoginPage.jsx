@@ -30,7 +30,10 @@ export default function LoginPage() {
         setWarning('OTP sent to your registered email address. Please check your inbox.');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid email address.');
+      setError(
+        err.response?.data?.message
+          || (err.response ? 'Invalid email address.' : 'Unable to connect to the server. Please make sure the backend is running.')
+      );
     } finally {
       setLoading(false);
     }
@@ -38,6 +41,7 @@ export default function LoginPage() {
 
   const handleOtpVerify = async () => {
     setError('');
+    setWarning('');
     if (!otp || otp.length < 6) {
       setError('Please enter a valid OTP.');
       return;
@@ -59,6 +63,7 @@ export default function LoginPage() {
             return;
           }
           await api.post('/auth/user/suspicious-login/cancel', { loginAttemptId: riskRes.data.loginAttemptId });
+          setWarning('');
           setError('Login attempt canceled.');
           return;
         }
@@ -67,7 +72,11 @@ export default function LoginPage() {
         navigate('/user');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Please enter a valid OTP.');
+      setWarning('');
+      setError(
+        err.response?.data?.message
+          || (err.response ? 'Please enter a valid OTP.' : 'Unable to connect to the server. Please make sure the backend is running.')
+      );
     } finally {
       setLoading(false);
     }

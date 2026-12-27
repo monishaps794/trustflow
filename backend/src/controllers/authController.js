@@ -414,6 +414,10 @@ const verifyAdminOtp = async (req, res) => {
 
 const loginRiskCheck = async (req, res) => {
   const { email } = req.body;
+  if (!email || !validateEmail(email)) {
+    return res.status(400).json({ message: 'Please enter a valid email address.' });
+  }
+
   const context = await getRequestContext(req);
   const { ipAddress, device, browser, location } = context;
 

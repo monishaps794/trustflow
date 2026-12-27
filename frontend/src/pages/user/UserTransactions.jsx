@@ -229,7 +229,10 @@ export default function UserTransactions() {
         await openRazorpayCheckout(res.data.transactionId);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Transaction could not be processed.');
+      setError(
+        err.response?.data?.message
+          || (err.response ? 'Transaction could not be processed.' : 'Unable to connect to the server. Please make sure the backend is running.')
+      );
     }
   };
 

@@ -1,0 +1,1 @@
+const t=r=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(r||0)),e=r=>r?`******${String(r).slice(-4)}`:"N/A",n=r=>r?new Date(r).toLocaleString("en-IN"):"N/A";export{n as f,e as m,t};

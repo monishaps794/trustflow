@@ -15,7 +15,12 @@ const {
 router.post('/user/request-otp', requestUserOtp);
 router.post('/user/verify-otp', verifyUserOtp);
 router.post('/user/register', registerUser);
-router.post('/user/login-risk-check', loginRiskCheck);
+router.post('/user/login-risk-check', (req, res, next) => {
+  Promise.resolve(loginRiskCheck(req, res, next)).catch((error) => {
+    console.error('User login risk check failed:', error);
+    next(error);
+  });
+});
 router.post('/user/suspicious-login/continue', continueSuspiciousLogin);
 router.post('/user/suspicious-login/cancel', cancelSuspiciousLogin);
 
